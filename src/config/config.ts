@@ -58,6 +58,11 @@ export const isProductionEnvironment = (): boolean => {
   return site === 'production';
 };
 
+export const isTestEnvironment = (): boolean => {
+  const site = getSiteVariant();
+  return site === 'test-ci';
+};
+
 export const SITE = siteVariant;
 export const SENTRY_CONFIG: ISentryConfig = {
   dsn: _c('VITE_SENTRY_DSN', 'https://8c1f7eb4892e48b18956af087bdfa3ac@sentry.io/1399729'),
